@@ -1,0 +1,23 @@
+{
+ "dura": 24, "clic": 6.34, "desde": 4, "nivel_musica": -18, "nivel_efectos": -19,
+ "efectos": [
+  ["better-sfx/sounds/swoosh-slow.wav", 0.75, -9],
+  ["better-sfx/sounds/film-wind.wav", 1.45, -13, 1.0],
+  ["beep-a.wav", 2.37, -15], ["beep-b.wav", 2.97, -15], ["beep-a.wav", 3.57, -15], ["beep-b.wav", 4.17, -14], ["beep-a.wav", 4.77, -13], ["beep-b.wav", 5.37, -13],
+  ["sfx-essentials/Cinematic Impact.WAV", 6.34, -5, 2.2],
+  ["better-sfx/sounds/swipe.wav", 7.75, -12],
+  ["better-sfx/sounds/mouse-click.wav", 8.0, -6],
+  ["beep-a.wav", 8.16, -13], ["beep-b.wav", 8.46, -13],
+  ["better-sfx/sounds/whoosh-deep.wav", 9.95, -7],
+  ["better-sfx/sounds/tick-tiny.wav", 10.35, -12], ["better-sfx/sounds/tick-tiny.wav", 11.0, -12, null, 2], ["better-sfx/sounds/tick-tiny.wav", 11.65, -12, null, 4], ["better-sfx/sounds/tick-tiny.wav", 12.3, -12, null, 5],
+  ["better-sfx/sounds/swoosh-fast.wav", 13.0, -8],
+  ["better-sfx/sounds/slider-detents.wav", 13.6, -9, 0.8],
+  ["better-sfx/sounds/glass-toggle.wav", 14.5, -10],
+  ["better-sfx/sounds/glass-open.wav", 15.35, -11],
+  ["better-sfx/sounds/card-flip.wav", 16.15, -9],
+  ["better-sfx/sounds/swipe.wav", 17.6, -7, null, -3],
+  ["better-sfx/sounds/whoosh-deep.wav", 19.2, -6, null, 2],
+  ["better-sfx/sounds/mechanical-close.wav", 20.0, -8],
+  ["beep-a.wav", 20.37, -13], ["beep-b.wav", 20.97, -13], ["beep-a.wav", 21.57, -15], ["beep-b.wav", 22.17, -17]
+ ]
+}

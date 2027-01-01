@@ -1,0 +1,56 @@
+@font-face { font-family: "Geologica"; font-weight: 300 800; font-display: block; src: url(/geologica-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geologica"; font-weight: 300 800; font-display: block; src: url(/geologica-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+:root {
+  --bg: #0f0f10;
+  --panel: #161617;
+  --raised: #1f1f21;
+  --line: #2b2b2e;
+  --text: #f6f3ee;
+  --muted: #8d959d;
+  --accent: #b8f36b;
+  --accent-ink: #14100e;
+  --body: "Geologica", "Segoe UI", system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { background: transparent; height: 100%; overflow: hidden; -webkit-user-select: none; user-select: none; cursor: default; }
+body { font: 500 13px/1.35 var(--body); color: var(--text); padding: 4px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+.mini { height: 100%; display: grid; grid-template-rows: auto auto auto; gap: 12px; padding: 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); animation: mini-in 260ms var(--ease) both; }
+.mini-top { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: center; min-width: 0; }
+.mini-cover { width: 58px; height: 58px; border-radius: 7px; background: var(--raised); object-fit: cover; transition: transform 300ms var(--ease), opacity 300ms ease-out; }
+.mini-cover.is-swapping { opacity: 0; transform: scale(0.94); }
+.mini-text { min-width: 0; }
+.mini-title, .mini-artist { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-title { font-weight: 650; font-size: 14px; }
+.mini-artist { color: var(--muted); margin-top: 2px; }
+.mini-open { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; color: var(--muted); transition: background 180ms ease-out, color 180ms ease-out, transform 180ms var(--ease); }
+.mini-open:hover { background: var(--raised); color: var(--text); transform: translateY(-1px); }
+
+.mini-time { display: grid; grid-template-columns: 34px 1fr 34px; gap: 8px; align-items: center; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mini-time span:last-child { text-align: right; }
+.mini-bar { position: relative; height: 4px; border-radius: 4px; background: var(--raised); overflow: hidden; }
+.mini-fill { position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+
+.mini-controls { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.mini-button { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--text); transition: transform 180ms var(--ease), background 180ms ease-out, color 180ms ease-out; }
+.mini-button:hover { background: var(--raised); transform: scale(1.06); }
+.mini-button:active { transform: scale(0.94); }
+.mini-button.is-main { width: 42px; height: 42px; background: var(--accent); color: var(--accent-ink); }
+.mini-button.is-main:hover { background: var(--accent); transform: scale(1.08); }
+.mini-button:not(.is-main) svg { opacity: 0.9; }
+#mini .mini-controls > :last-child:not(.is-liked) { color: var(--muted); }
+.mini-button.is-liked { color: var(--accent); }
+.mini-button svg { transition: transform 220ms var(--ease); }
+.mini-button.is-liked svg { animation: mini-pop 320ms var(--ease); }
+.mini-empty { text-align: center; color: var(--muted); align-self: center; grid-row: 1 / -1; }
+.icon { fill: currentColor; }
+
+@keyframes mini-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+@keyframes mini-pop { 50% { transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) {
+  .mini, .mini-button.is-liked svg { animation: none; }
+  .mini-cover, .mini-button, .mini-open { transition: none; }
+}

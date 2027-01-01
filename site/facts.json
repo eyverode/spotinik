@@ -1,0 +1,8 @@
+{
+  "installer": { "en": "10 MB", "es": "10 MB" },
+  "exe": { "en": "32 MB", "es": "32 MB" },
+  "memory": {
+    "en": "On the laptop we test with, the window opens in half a second and takes 295 MB with an example library loaded and nothing playing. It isn’t a side-by-side test, and yours will vary with your library.",
+    "es": "En el portátil donde la probamos, la ventana abre en medio segundo y ocupa 295 MB con una biblioteca de ejemplo cargada y sin música. No es una prueba lado a lado, y la tuya variará con tu biblioteca."
+  }
+}

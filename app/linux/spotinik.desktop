@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Spotinik
+Comment=Client Spotify léger
+Exec=spotinik
+Icon=spotinik
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+StartupWMClass=Spotinik

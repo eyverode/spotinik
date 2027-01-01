@@ -1,0 +1,77 @@
+/* Geologica, SIL Open Font License 1.1 */
+@font-face { font-family: Geologica; font-weight: 300 800; font-display: block; src: url(geologica-latin.woff2) format("woff2"); }
+:root { --signal: #ff4b1f; --ink: #14100e; --paper: #f6f3ee; --soft: #b9b2aa; --edge: clamp(20px, 4.4vw, 72px); --air: clamp(96px, 13vw, 200px); --ease: cubic-bezier(.16, 1, .3, 1); color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--signal); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 400 clamp(17px, 1.25vw, 20px)/1.5 Geologica, system-ui, sans-serif; letter-spacing: -.01em; background: var(--ink); color: var(--paper); overflow-x: clip; }
+a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: .2em; } a:hover { text-decoration-thickness: 3px; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; letter-spacing: inherit; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -.05em; line-height: .96; text-wrap: balance; }
+h2 { font-size: clamp(40px, 6.4vw, 104px); } h3 { font-size: clamp(25px, 2.5vw, 40px); letter-spacing: -.04em; line-height: 1.02; }
+small { font-size: 16px; } img, iframe, svg { display: block; } ul, ol { padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+.skip { position: fixed; top: -80px; left: 16px; z-index: 30; padding: 12px 18px; background: var(--paper); color: var(--ink); border-radius: 10px; } .skip:focus { top: 16px; }
+
+/* Bar: one piece of glass */
+.bar { position: fixed; inset: 16px 0 auto; z-index: 20; display: flex; justify-content: center; pointer-events: none; }
+.glass { position: relative; isolation: isolate; pointer-events: auto; display: flex; align-items: center; height: 54px; padding: 0 6px 0 8px; border-radius: 16px; font-size: 16px; font-weight: 600; color: var(--ink); box-shadow: inset 0 1px 0 #ffffff80, inset 0 0 0 1px #ffffff2e, 0 14px 36px -18px #0009; transition: color .3s; }
+.glass::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #ffe9dd80; transition: background .3s; }
+.glass.lg-css-glass { -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+.dim .glass { color: var(--paper); box-shadow: inset 0 1px 0 #ffffff40, inset 0 0 0 1px #ffffff1c, 0 14px 36px -18px #000; } .dim .glass::before { background: #2a2320c4; }
+.glass > * { display: grid; place-items: center; height: 44px; min-width: 44px; padding: 0 13px; border-radius: 11px; text-decoration: none; transition: background .2s; } .glass > *:hover { background: #ffffff38; }
+.home { padding: 0 8px !important; } .home svg { width: 28px; } .ear { padding: 0 !important; } .ear svg { width: 22px; } .ear .wave { transform-origin: center; transition: scale .3s var(--ease); } .ear[aria-pressed="false"] .wave { scale: 1 .08; }
+
+/* Hero: the signal. The name takes the whole width; the satellite leaves through the corner. */
+.hero { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: max(100svh, 620px); padding: 96px var(--edge) 0; background: var(--signal); color: var(--ink); overflow: hidden; }
+.hero h1 { font-size: 22.1vw; line-height: .74; letter-spacing: 0; margin: 0 0 0 -1.5vw; padding-bottom: 5.6vw; white-space: nowrap; pointer-events: none; user-select: none; }
+.hero h1 > span { display: flex; width: max-content; }
+.hero h1 [data-l] { display: inline-block; text-align: center; }
+.say { align-self: end; justify-self: start; display: grid; justify-items: start; gap: 18px; max-width: 30em; padding: 24px 0 clamp(36px, 5.4vw, 84px); position: relative; z-index: 2; pointer-events: none; } .say > * { pointer-events: auto; }
+.say p { font-size: clamp(23px, 2.3vw, 38px); font-weight: 600; line-height: 1.12; letter-spacing: -.035em; } .say small { font-weight: 500; }
+.get { display: inline-grid; place-items: center; min-height: 58px; padding: 0 26px; border-radius: 12px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 18px; text-decoration: none; transition: scale .35s var(--ease); } .get:hover { scale: 1.03; } .get:active { scale: .97; }
+/* Sized by what is left above the name, so the antennas never touch the letters */
+.sat { --s: clamp(300px, calc((max(100svh, 620px) - 25vw) * 1.2), 62vw); position: absolute; top: calc(var(--s) * -.17); right: calc(var(--s) * -.13); width: var(--s); aspect-ratio: 1; padding: 0; pointer-events: none; }
+.sat svg { width: 100%; height: 100%; overflow: visible; } .sat path, .sat > svg > circle { pointer-events: auto; cursor: pointer; }
+.sat path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; } .sat > svg > circle { fill: currentColor; transform-box: fill-box; transform-origin: center; }
+.sat:focus-visible { outline: 0; } .sat:focus-visible > svg > circle { stroke: var(--paper); stroke-width: .5; }
+.rings circle { fill: none; stroke: currentColor; stroke-width: .5; transform-box: fill-box; transform-origin: center; }
+
+/* The app, working */
+.head { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px 6vw; align-items: end; } .head p { max-width: 34em; color: var(--soft); } .head a { color: var(--paper); }
+.try { padding: var(--air) var(--edge) 0; }
+.window { margin-top: clamp(36px, 5vw, 72px); border-radius: clamp(8px, 1vw, 16px); overflow: hidden; background: #0f0f10; box-shadow: 0 0 0 1px #ffffff1f; }
+.fit { position: relative; aspect-ratio: 1280 / 800; container-type: inline-size; } .fit > * { position: absolute; top: 0; left: 0; border: 0; } .fit img { width: 100%; height: 100%; transition: opacity .5s; } .fit iframe { transform-origin: 0 0; } .fit.live img { opacity: 0; pointer-events: none; }
+.under { display: flex; align-items: center; gap: 24px; margin-top: 24px; } .next { min-height: 54px; padding: 0 24px; border-radius: 12px; background: var(--signal); color: var(--ink); font-weight: 700; font-size: 18px; transition: scale .35s var(--ease); } .next:hover { scale: 1.03; } .next:active { scale: .95; }
+
+.why { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 6vw; padding: var(--air) var(--edge); } .why h2 { font-size: clamp(34px, 4.1vw, 68px); } .why p, .why blockquote { margin-top: 28px; max-width: 30em; color: var(--soft); } .why blockquote { color: var(--paper); font-size: clamp(21px, 1.8vw, 28px); line-height: 1.35; } .why figcaption { margin-top: 18px; color: var(--soft); font-size: 16px; }
+
+/* Parts: paper, alternating crops of the real screens */
+.parts { background: var(--paper); color: var(--ink); padding: var(--air) var(--edge); display: grid; gap: clamp(72px, 9vw, 150px); }
+.parts article { display: grid; grid-template-columns: 1.75fr 1fr; gap: 5vw; align-items: end; } .parts article:nth-of-type(even) { grid-template-columns: 1fr 1.75fr; } .parts article:nth-of-type(even) .shot { order: 2; }
+.parts p { margin-top: 16px; max-width: 26em; } .shot { overflow: hidden; border-radius: clamp(8px, 1vw, 16px); background: #0f0f10; } .shot img { width: 100%; height: auto; }
+
+.removed { background: var(--paper); color: var(--ink); padding: 0 var(--edge) var(--air); } .removed .head p { color: #4f4842; } .removed .head a { color: var(--ink); }
+.roll { overflow-x: auto; margin-top: clamp(40px, 5vw, 80px); } table { width: 100%; min-width: 720px; border-collapse: collapse; } th, td { text-align: left; vertical-align: top; padding: 20px 28px 20px 0; border-top: 2px solid var(--ink); } thead th { border: 0; font-weight: 600; } thead td { border: 0; } tbody th { width: 30%; font-weight: 800; font-size: 1.12em; letter-spacing: -.03em; line-height: 1.2; } tbody td { width: 35%; color: #4f4842; } td b { font-weight: 600; color: var(--ink); } .note { margin-top: 24px; font-size: 16px; color: #4f4842; }
+
+.setup { padding: var(--air) var(--edge); } ol { counter-reset: n; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 4vw; margin-top: clamp(40px, 5vw, 80px); } ol li { counter-increment: n; } ol li::before { content: counter(n); display: block; font-size: clamp(90px, 11vw, 190px); font-weight: 800; letter-spacing: -.06em; line-height: .8; color: var(--signal); margin: 0 0 28px -.04em; } ol p { margin-top: 14px; color: var(--soft); } ol a { color: var(--paper); }
+.limits { display: grid; grid-template-columns: 1fr 1.35fr; gap: 36px 6vw; margin-top: var(--air); } .limits h2 { font-size: clamp(34px, 4.1vw, 68px); } .limits li { padding: 18px 0; border-top: 1px solid #ffffff38; max-width: 40em; }
+
+.end { position: relative; overflow: hidden; background: var(--signal); color: var(--ink); padding: var(--air) var(--edge); } .end h2 { font-size: clamp(46px, 9vw, 152px); position: relative; z-index: 1; } .end > div:nth-child(2) { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin-top: 44px; position: relative; z-index: 1; } .zip { font-weight: 600; }
+.far-sat { position: absolute; right: 5vw; bottom: 9vw; width: 11vw; rotate: -12deg; }
+footer { display: grid; gap: 28px; padding: 64px var(--edge) 56px; color: var(--soft); } footer p { font-size: clamp(21px, 1.8vw, 28px); line-height: 1.3; letter-spacing: -.03em; color: var(--paper); max-width: 24em; } footer nav { display: flex; flex-wrap: wrap; gap: 4px 28px; } footer nav a { display: inline-grid; align-items: center; min-height: 44px; color: var(--paper); } footer small { max-width: 52em; }
+.lost { min-height: 100vh; display: grid; place-content: end start; gap: 32px; padding: var(--edge); background: var(--signal); color: var(--ink); } .lost h1 { font-size: 13vw; }
+
+@media (max-width: 820px) {
+  .far { display: none !important; } .glass > * { padding: 0 11px; }
+  .hero { min-height: max(92svh, 600px); } .hero h1 { padding-bottom: 7vw; }
+  .sat { --s: min(128vw, calc((100svh - 350px) * 1.2)); top: calc(var(--s) * -.23); right: calc(var(--s) * -.38); } .say { max-width: 17em; gap: 16px; }
+  .head, .why, .parts article, .parts article:nth-of-type(even), ol, .limits { grid-template-columns: 1fr; } .parts article:nth-of-type(even) .shot { order: 0; }
+  /* A phone shows a corner of the window at a size that can be read, not the whole window shrunk */
+  .window { margin-right: calc(var(--edge) * -1); border-radius: 12px 0 0 12px; } .fit { aspect-ratio: auto; height: 480px; } .fit img { width: 768px; max-width: none; height: 480px; } .fit iframe, .next { display: none; }
+  .shot { margin-right: calc(var(--edge) * -1); border-radius: 12px 0 0 12px; } .shot img { width: 640px; max-width: none; } ol li { display: grid; grid-template-columns: 76px 1fr; } ol li::before { grid-row: 1 / 3; }
+  .far-sat { width: 26vw; bottom: 6vw; }
+  /* The table becomes pairs: before, now */
+  .roll { overflow: visible; } table, tbody, tr, tbody th, tbody td { display: block; width: auto; min-width: 0; } thead { display: none; } tbody tr { border-top: 2px solid var(--ink); padding: 18px 0; } th, td { border: 0; padding: 0; } tbody td { padding-top: 8px; } tbody td:nth-child(2) { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; } }
+@media (prefers-reduced-transparency: reduce) { .glass { backdrop-filter: none !important; } .glass::before { background: #ffe9dd; } .dim .glass::before { background: #2a2320; } }

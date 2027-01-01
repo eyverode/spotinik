@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Spotinik</title>
+<style>@font-face{font-family:Geo;src:url(geologica-latin.woff2);font-weight:100 900}html,body{margin:0;background:transparent}canvas{display:block;width:1280px;height:400px}</style>
+<canvas width="1280" height="400"></canvas>
+<script src="pieces.js"></script>
+<script>
+// README banner, 8 s loop: one lap around the Earth. Each beep raises the bars it meets and thins the letters it crosses.
+const DUR=window.DUR=8,W=1280,H=400,g=document.querySelector('canvas').getContext('2d');PIECES(g);RING=520;
+window.listo=(async()=>{await Promise.all([document.fonts.load('900 100px Geo'),document.fonts.load('600 40px Geo')]);if(!document.fonts.check('900 100px Geo'))throw Error('font')})();
+const E={x:1010,y:222,r:92},AT={size:176,x:52,y:236},lap=t=>-.95+t/DUR*6.28319,pos=t=>{const a=lap(t);return{x:E.x+196*Math.cos(a),y:E.y+150*Math.sin(a),s:2.9,r:a+2.356}};
+const CALLS=[.3,2.9,5.2];                                                      // the last ring has crossed the name before the loop closes
+window.render=t=>{t=((t%DUR)+DUR)%DUR;g.clearRect(0,0,W,H);g.save();g.beginPath();g.roundRect(0,0,W,H,28);g.clip();paint(SIGNAL);
+  const calls=[];for(const c of CALLS)for(const e of[c,c+.45])for(const k of[-DUR,0])if(t-e-k>=0&&t-e-k<4)calls.push([e+k,pos(e)]);
+  g.fillStyle=INK;g.beginPath();g.arc(E.x,E.y,E.r,0,7);g.fill();g.strokeStyle=INK;g.lineCap='round';g.lineWidth=5;
+  for(let i=0;i<72;i++){const a=i/72*6.28319,x=E.x+E.r*Math.cos(a),y=E.y+E.r*Math.sin(a);let h=5;for(const[c,o]of calls){const q=t-c-(Math.hypot(x-o.x,y-o.y)-8*o.s)/RING;if(q>0)h+=30*(.4+.6*Math.abs(Math.sin(i*2.3)))*Math.exp(-3.2*q)*Math.min(1,q*12)}g.beginPath();g.moveTo(x,y);g.lineTo(x+h*Math.cos(a),y+h*Math.sin(a));g.stroke()}
+  for(const[c,o]of calls)ring(t,c,o,INK,2.5);
+  word('Spotinik',AT,t,{calls});g.fillStyle=INK;T('A small player for your Spotify.',60,326,31,600,-.02);
+  const o=pos(t);sat(o.x,o.y,o.s,o.r,INK);g.restore()};
+if(!navigator.webdriver)listo.then(()=>{const a=performance.now();(function f(n){render((n-a)/1000);requestAnimationFrame(f)})(a)});
+</script>

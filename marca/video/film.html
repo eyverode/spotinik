@@ -1,0 +1,78 @@
+<!doctype html><meta charset="utf-8"><title>Spotinik</title>
+<style>@font-face{font-family:Geo;src:url(geologica-latin.woff2);font-weight:100 900}html,body{margin:0;background:#ff4b1f}canvas{display:block;width:1920px;height:1080px}</style>
+<canvas width="1920" height="1080"></canvas>
+<script src="cap/clips.js"></script>
+<script src="pieces.js"></script>
+<script>
+// Spotinik, 24 s, and it closes on the frame it opened with. Everything is drawn from t: render(t).
+// The name falls apart, the satellite goes up, the whole horizon hears it; the beep opens the app, and the beep puts the name back.
+const DUR=window.DUR=24,W=1920,H=1080,g=document.querySelector('canvas').getContext('2d');PIECES(g);
+const shots={};
+window.listo=(async()=>{const all=[];for(const[n,times]of Object.entries(CLIPS)){shots[n]=times.map((_,i)=>{const im=new Image;all.push(new Promise((r,x)=>{im.onload=r;im.onerror=x}));im.src=`cap/${n}/${String(i).padStart(3,'0')}.jpg`;return im})}
+  for(const n of['en','es']){const im=shots[n]=new Image;all.push(new Promise((r,x)=>{im.onload=r;im.onerror=x}));im.src=`cap/${n}.png`}
+  await Promise.all([...all,document.fonts.load('900 100px Geo'),document.fonts.load('200 100px Geo')]);if(!document.fonts.check('900 100px Geo'))throw Error('font');measure()})();
+const clip=(n,t)=>{const a=CLIPS[n];let i=0;while(i+1<a.length&&a[i+1]<=t)i++;return shots[n][i]};
+// A window of the app: im, where its source point (fx,fy) lands (x,y), its scale, and the crop in source pixels
+function app(im,fx,fy,x,y,s,crop=[0,0,2560,1600],r=26){const[a,b,w,h]=crop,X=x+(a-fx)*s,Y=y+(b-fy)*s;g.save();g.shadowColor='#0009';g.shadowBlur=70;g.shadowOffsetY=30;g.fillStyle='#131316';g.beginPath();g.roundRect(X,Y,w*s,h*s,r);g.fill();g.restore();g.save();g.beginPath();g.roundRect(X,Y,w*s,h*s,r);g.clip();g.imageSmoothingQuality='high';g.drawImage(im,a,b,w,h,X,Y,w*s,h*s);g.restore()}
+
+// ---- 0 to 6.5: the launch
+const HERO={x:1612,y:96,s:27.5,r:0};                                       // the sphere of the opening frame
+const UP=[[.35,HERO.x,HERO.y,27.5,0],[1.35,1180,-140,9,-.25],[1.36,-160,980,3.2,.1],[3.3,900,440,4.6,.25],[5.55,1330,330,5.4,.5],[6.35,960,540,150,.9]];
+const orbit=t=>{let i=0;while(i+2<UP.length&&t>=UP[i+1][0])i++;const A=UP[i],B=UP[i+1],q=u(t,A[0],B[0]),k=[io,x=>x,x=>Math.sin(x*1.5708),x=>x,x=>x**3.2][i](q),bow=i===2?-60*Math.sin(3.1416*q):i===3?-46*Math.sin(3.1416*q):0;
+  return{x:mix(A[1],B[1],k),y:mix(A[2],B[2],k)+bow,s:Math.exp(mix(Math.log(A[3]),Math.log(B[3]),k)),r:mix(A[4],B[4],k)}};
+const CALLS=[2.35,2.95,3.55,4.15,4.75,5.35],EARTH={x:960,y:2560,r:1850};
+function launch(t){
+  paint(SIGNAL);
+  // the world: bars stand on the horizon and jump when the signal reaches them
+  const rise=out(u(t,1.0,2.1)),er=EARTH.r,ey=EARTH.y+560*(1-rise);
+  if(rise>0){g.fillStyle=INK;g.beginPath();g.arc(EARTH.x,ey,er,0,7);g.fill();g.strokeStyle=INK;g.lineCap='round';g.lineWidth=13;
+    for(let i=-46;i<=46;i++){const a=i*.0125*1.02,sx=EARTH.x+er*Math.sin(a),sy=ey-er*Math.cos(a);let h=16;CALLS.forEach((c,n)=>{const o=orbit(c),d=Math.hypot(sx-o.x,sy-o.y),q=t-c-d/RING;if(q>0)h+=(150+28*n)*(.45+.55*Math.abs(Math.sin(i*2.3+n*1.7)))*Math.exp(-3.4*q)*Math.min(1,q*14)});
+      g.beginPath();g.moveTo(sx,sy);g.lineTo(sx+h*Math.sin(a),sy-h*Math.cos(a));g.stroke()}}
+  // the year runs back while the name falls
+  word('Spotinik',NAME,t,{fall:.35});
+  if(t>.8){const y=Math.round(mix(2026,1957,ease(u(t,.95,1.95)))),k=out(u(t,.8,1.35)),q=io(u(t,5.5,6.0));g.save();g.beginPath();g.rect(60,70,900,330);g.clip();g.fillStyle=INK;T(String(y),72,340+330*(1-k)-340*q,300,thin(t,CALLS.map(c=>[c,orbit(c)]),400,240,u(t,1.9,2.1)),-.05);g.restore()}
+  const o=orbit(t);CALLS.forEach(c=>ring(t,c,orbit(c),INK,7));sat(o.x,o.y,o.s,o.r,INK)}
+
+// ---- a beep opens each scene: the ring is its edge
+function open(t,a,x,y,next,edge){const q=u(t,a,a+.85);if(q<=0)return;const r=mix(0,2300,q<1?q**1.7:1);if(q>=1)return next();g.save();g.beginPath();g.arc(x,y,r,0,7);g.clip();next();g.restore();g.strokeStyle=edge;g.lineWidth=mix(30,64,q);g.beginPath();g.arc(x,y,r,0,7);g.stroke()}
+
+// ---- 6.3 to 9.8: small
+const S2=6.3,NEXT=8.0;                                                     // the song changes at 1.5 s of the capture
+function small(t){paint(INK);const k=out(u(t,S2,S2+.95)),z=io(u(t,7.35,8.15)),bip=NEXT+.14,s=Math.exp(mix(Math.log(.6),Math.log(1.02),z))*(1+.012*u(t,8.2,9.9)),fx=mix(1280,700,z),fy=mix(800,1130,z),x=mix(1140,960,z),y=mix(880+900*(1-k),600,z);
+  app(clip('home',t-NEXT+1.5),fx,fy,x,y,s);
+  const P=(a,b)=>[x+(a-fx)*s,y+(b-fy)*s],[lx,ly]=P(83,138);
+  title('Small.',72,290,250,PAPER,t,S2+.15,7.75);
+  for(const d of[0,.3])ring(t,bip+d,{x:lx,y:ly,s:0},SIGNAL,8)}
+
+// ---- 9.7 to 12.9: on time
+const S3=9.55;
+function time(t){paint(PAPER);const k=out(u(t,S3+.1,S3+1.1)),s=.98,top=mix(150,-60,u(t,S3,13));app(clip('lyrics',t-S3),1850,0,1010+700*(1-k),top,s,[1850,0,690,1380],30);
+  const beats=[10.35,11.0,11.65,12.3].map(c=>[c,{x:1010,y:top+430,s:0}]);title('On',72,470,330,INK,t,S3+.25,99,beats);title('time.',72,800,330,INK,t,S3+.35,99,beats)}
+
+// ---- 12.8 to 16: yours
+const S4=12.75;
+function yours(t){paint(SIGNAL);const q=t-S4,k=out(u(t,S4+.05,S4+1)),im=clip('effects',(q-.35)*3.4);app(im,1030,290,830+1100*(1-k),96,.76,[1030,290,1500,1110],26);
+  const bass=ease(u(q,.45,1.35)),echo=ease(u(q,1.5,2.1)),more=ease(u(q,2.25,2.95));
+  // the word does what the sliders do: bass fattens it, reverb and echo repeat it
+  g.save();const w=mix(260,900,bass);for(let i=5;i>=1;i--){const v=more*(6-i)/5;if(v<=0)continue;g.globalAlpha=.16*v*(1.25-i*.16);title('Yours.',72,640-i*86*more,240,INK,t,S4+.1,99,null,w)}g.globalAlpha=echo*.4*(1-more);if(echo>0)title('Yours.',72+22*echo,640+22*echo,240,INK,t,S4+.1,99,null,w);g.globalAlpha=1;title('Yours.',72,640,240,INK,t,S4+.1,99,null,w);g.restore()}
+
+// ---- 15.9 to 19: hello, hola. One antenna sweeps the window from a language to the other
+const S5=15.95,TURN=17.25;
+function hello(t){paint(INK);const k=out(u(t,S5,S5+.9)),a=io(u(t,TURN,TURN+.75)),x=960,y=1010+700*(1-k),s=.66*(1+.02*u(t,S5,19.3)),side=(im,word,ang0,ang1)=>{g.save();g.beginPath();g.moveTo(960,1700);for(let d=ang0;d<=ang1+.001;d+=(ang1-ang0)/40||1)g.lineTo(960+2600*Math.sin(d),1700-2600*Math.cos(d));g.closePath();g.clip();app(im,1280,800,x,y-60,s);title(word,0,330,290,PAPER,t,S5+.25,99,null,null,1);g.restore()};
+  const A=mix(-1.1,1.1,a);if(a<1)side(shots.en,'Hello.',A,1.2);if(a>0)side(shots.es,'Hola.',-1.2,A);
+  if(a>0&&a<1){g.strokeStyle=SIGNAL;g.lineCap='round';g.lineWidth=34;g.beginPath();g.moveTo(960,1700);g.lineTo(960+2000*Math.sin(A),1700-2000*Math.cos(A));g.stroke()}}
+
+// ---- 18.7 to 24: the name comes back with a beep, and that is the opening frame
+const S6=18.75,LAST=[20.35,20.95,21.55,22.15];
+function home(t){paint(SIGNAL);const k=io(u(t,S6+.2,S6+1.5)),o={x:mix(-520,HERO.x,k),y:mix(1250,HERO.y,k)-170*Math.sin(3.1416*k),s:mix(15,HERO.s,k),r:mix(.9,0,k)};
+  word('Spotinik',NAME,t,{rise:S6+.55,calls:LAST.map(c=>[c,HERO])});LAST.forEach(c=>ring(t,c,HERO,INK,9));sat(o.x,o.y,o.s,o.r,INK)}
+
+window.render=t=>{t=((t%DUR)+DUR)%DUR;
+  if(t<6.34)launch(t);else if(t<S3+.85)small(t);
+  if(t>=S3&&t<S4+.85){const go=()=>time(t);open(t,S3,960-(700-83)*1.03,600-(1130-138)*1.03,go,SIGNAL)}
+  if(t>=S4&&t<S5+.85)open(t,S4,1400,420,()=>yours(t),INK);
+  if(t>=S5&&t<S6+.85)open(t,S5,1180,420,()=>hello(t),PAPER);
+  if(t>=S6)open(t,S6,960,720,()=>home(t),INK)};
+window.EVENTS=[];
+if(!navigator.webdriver&&!location.search)listo.then(()=>{const a=performance.now();(function f(n){render((n-a)/1000);requestAnimationFrame(f)})(a)});
+</script>

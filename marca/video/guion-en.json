@@ -1,0 +1,123 @@
+{
+ "titulo": "Spotinik, English voice-over",
+ "voz": {
+  "modo": "off",
+  "confirmado": "English voice only (2026-12-31)",
+  "idioma": "en",
+  "modelo": "eleven_v4",
+  "formato": "mp3_44100_128",
+  "ajustes": {
+   "stability": 0.45,
+   "similarity": 0.75
+  }
+ },
+ "pronuncia": {
+  "1957": "nineteen fifty-seven"
+ },
+ "reparto": {
+  "V": {
+   "voice_id": "EkK5I93UQWFDigLMpZcX",
+   "origen": "biblioteca",
+   "caracter": "calm, near, quietly amused"
+  }
+ },
+ "escenas": [
+  {
+   "id": "e1",
+   "t": [
+    0.5,
+    6.2
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "In 1957 a small sphere went up, and the world listened.",
+     "direccion": "intimate, full of wonder"
+    }
+   ],
+   "toma": 1,
+   "entrada": -0.17
+  },
+  {
+   "id": "e2",
+   "t": [
+    6.5,
+    9.7
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "This one is a small player for your Spotify.",
+     "direccion": "warm, a little amused"
+    }
+   ],
+   "toma": 2,
+   "entrada": -0.05
+  },
+  {
+   "id": "e3",
+   "t": [
+    9.9,
+    12.8
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "The lyrics keep time with the song.",
+     "direccion": "soft, delighted"
+    }
+   ],
+   "toma": 1,
+   "entrada": -0.08
+  },
+  {
+   "id": "e4",
+   "t": [
+    13.1,
+    16.0
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "The sound bends the way you like it.",
+     "direccion": "confident, playful"
+    }
+   ],
+   "toma": 2,
+   "entrada": -0.06
+  },
+  {
+   "id": "e5",
+   "t": [
+    16.3,
+    18.8
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "And it speaks English or Spanish.",
+     "direccion": "light, easygoing"
+    }
+   ],
+   "toma": 2,
+   "entrada": -0.06
+  },
+  {
+   "id": "e6",
+   "t": [
+    19.2,
+    22.4
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "Spotinik. One song at a time.",
+     "direccion": "warm, quiet confidence"
+    }
+   ],
+   "toma": 1,
+   "entrada": -0.16
+  }
+ ],
+ "duracion": 24
+}

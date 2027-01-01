@@ -1,0 +1,14 @@
+target/
+dist/
+dist-windows/
+node_modules/
+__pycache__/
+*.log
+.DS_Store
+.env
+/marca/video/salida/
+/marca/video/cap/
+/marca/video/voz-en/
+/marca/video/beep-*.wav
+/test/node_modules/
+/test/package*.json
